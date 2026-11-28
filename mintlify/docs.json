@@ -464,6 +464,7 @@
                             "pages": [
                               "cad/api-integration/api-endpoints-v2/general/records/get-templates",
                               "cad/api-integration/api-endpoints-v2/general/records/get-template",
+                              "cad/api-integration/api-endpoints-v2/general/records/get-record-history",
                               "cad/api-integration/api-endpoints-v2/general/records/create-record",
                               "cad/api-integration/api-endpoints-v2/general/records/update-record",
                               "cad/api-integration/api-endpoints-v2/general/records/delete-record",

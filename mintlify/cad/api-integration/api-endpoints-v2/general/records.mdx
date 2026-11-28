@@ -21,6 +21,12 @@ The v2 record API returns the same custom record structure used by the CAD. For 
 
 
 
+<Card title="Get Record History" href="/cad/api-integration/api-endpoints-v2/general/records/get-record-history" />
+
+
+
+
+
 <Card title="Create Record" href="/cad/api-integration/api-endpoints-v2/general/records/create-record" />
 
 
@@ -112,6 +118,17 @@ The v2 record API returns the same custom record structure used by the CAD. For 
 | `type`          | integer | Record family enum. See below.                                                                                                          |
 | `sections`      | array   | Ordered section objects. Full records and templates contain these.                                                                      |
 | `previewFields` | array   | Lightweight lookup values. Lookup responses may return these with `sections: []`.                                                       |
+
+### Creator Account UUID {#creator-account-uuid}
+
+CAD v2 lookup results, the [Record Added push event](/cad/api-integration/push-events/record-events/record-added), and [Get Record History](/cad/api-integration/api-endpoints-v2/general/records/get-record-history) include `creatorAccountUuid` and `creatorAccountSource`. This identifies the account associated with creation, not the current owner or most recent editor.
+
+| `creatorAccountSource` | `creatorAccountUuid` | Meaning |
+| --- | --- | --- |
+| `authenticated` | Account UUID | Created by an authenticated user in CAD. |
+| `legacy_unverified` | Account UUID | The older creation entry recorded this account, but it does not prove the account holder signed in to CAD and created the record. |
+| `integration` | `null` | Created by a newer integration. A named record owner does not become the creator. |
+| `null` | `null` | No creator evidence, including characters and externally synced lookup results. |
 
 ### Record Type Enum {#record-type-enum}
 

@@ -173,6 +173,8 @@ paths:
               example:
                 recordTypeId: 7
                 id: 2451
+                creatorAccountUuid: null
+                creatorAccountSource: null
                 syncId: "citizen:1234"
                 name: "John Doe"
                 type: 7
@@ -229,13 +231,15 @@ curl --request POST \
 
 ## Response {#response}
 
-Successful requests return `application/json`.
+Successful requests return `application/json`. Each result includes `creatorAccountUuid` and `creatorAccountSource`. Both are `null` for characters and externally synced results. See [Creator Account UUID](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid).
 
 ```json
 [
   {
     "recordTypeId": 7,
     "id": 2451,
+    "creatorAccountUuid": null,
+    "creatorAccountSource": null,
     "syncId": "citizen:1234",
     "name": "John Doe",
     "type": 7,
