@@ -6,21 +6,25 @@ description: The EVENT_RECORD_ADD is sent when a new record has been added in th
 
 ### EVENT\_RECORD\_ADD {#event_record_add}
 
-Note: This event will NOT be fired when adding a record via API, as your server is already aware of the record being added.
+This event does not fire for records added through the API.
 
 ```javascript
 {
   "key": "YOUR_API_KEY", // Authenticate legitimate event traffic
   "type": "EVENT_RECORD_ADD",
   "data": {
-    "record": {} // Custom record object
+    "record": {
+      "id": 451,
+      "creatorAccountUuid": "8acea780-e158-44b8-b3c1-af63b7243e31"
+      // Additional custom record fields
+    }
   }
 }
 ```
 
 ### Custom Record Object {#custom-record-object}
 
-The `record` object will contain the custom record object, in accordance with the record format below:
+The `data.record` object includes `creatorAccountUuid` for the original creator. The value is `null` if no creator is known. See [Creator Account UUID](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid).
 
 
 

@@ -171,6 +171,7 @@ paths:
               example:
                 recordTypeId: 7
                 id: 2451
+                creatorAccountUuid: null
                 syncId: "citizen:1234"
                 name: "John Doe"
                 type: 7
@@ -227,13 +228,14 @@ curl --request POST \
 
 ## Response {#response}
 
-Successful requests return `application/json`.
+Successful requests return `application/json`. Each result includes `creatorAccountUuid`, the original creator’s Sonoran account UUID when recorded. It is `null` for characters, externally synced results, and records without a known creator. See [Creator Account UUID](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid).
 
 ```json
 [
   {
     "recordTypeId": 7,
     "id": 2451,
+    "creatorAccountUuid": null,
     "syncId": "citizen:1234",
     "name": "John Doe",
     "type": 7,
