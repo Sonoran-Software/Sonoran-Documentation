@@ -121,9 +121,14 @@ The v2 record API returns the same custom record structure used by the CAD. For 
 
 ### Creator Account UUID {#creator-account-uuid}
 
-CAD v2 lookup results and the [Record Added push event](/cad/api-integration/push-events/record-events/record-added) include `creatorAccountUuid` on each returned record. It identifies the Sonoran account associated with the original creation entry, not the record’s current owner or most recent editor. It is `null` if CAD has no creator on file, including for legacy records, characters, and externally synced lookup results.
+CAD v2 lookup results, the [Record Added push event](/cad/api-integration/push-events/record-events/record-added), and [Get Record History](/cad/api-integration/api-endpoints-v2/general/records/get-record-history) include `creatorAccountUuid` and `creatorAccountSource`. This identifies the account associated with creation, not the current owner or most recent editor.
 
-For records created through an integration, a UUID supplied through the API does not confirm that the account holder signed in to the CAD UI.
+| `creatorAccountSource` | `creatorAccountUuid` | Meaning |
+| --- | --- | --- |
+| `authenticated` | Account UUID | Created by an authenticated user in CAD. |
+| `legacy_unverified` | Account UUID | The older creation entry recorded this account, but it does not prove the account holder signed in to CAD and created the record. |
+| `integration` | `null` | Created by a newer integration. A named record owner does not become the creator. |
+| `null` | `null` | No creator evidence, including characters and externally synced lookup results. |
 
 ### Record Type Enum {#record-type-enum}
 

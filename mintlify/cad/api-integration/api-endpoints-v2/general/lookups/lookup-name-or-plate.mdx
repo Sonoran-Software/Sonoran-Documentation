@@ -193,6 +193,7 @@ paths:
                   recordTypeId: 7
                   id: 2451
                   creatorAccountUuid: null
+                  creatorAccountSource: null
                   syncId: "citizen:1234"
                   name: "John Doe"
                   type: 7
@@ -207,6 +208,7 @@ paths:
                   recordTypeId: 12
                   id: 451
                   creatorAccountUuid: "8acea780-e158-44b8-b3c1-af63b7243e31"
+                  creatorAccountSource: "authenticated"
                   name: "Incident Report"
                   type: 9
                   sections:
@@ -270,7 +272,7 @@ curl --request POST \
 
 ## Response {#response}
 
-Successful requests return `application/json`. Each result includes `creatorAccountUuid`, the original creator’s Sonoran account UUID when recorded. It is `null` for characters, externally synced results, and records without a known creator. See [Creator Account UUID](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid).
+Successful requests return `application/json`. Each result includes `creatorAccountUuid` and `creatorAccountSource`. Both are `null` for characters and externally synced results. See [Creator Account UUID](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid).
 
 ```json
 [
@@ -278,6 +280,7 @@ Successful requests return `application/json`. Each result includes `creatorAcco
     "recordTypeId": 7,
     "id": 2451,
     "creatorAccountUuid": null,
+    "creatorAccountSource": null,
     "syncId": "citizen:1234",
     "name": "John Doe",
     "type": 7,
@@ -299,6 +302,7 @@ Successful requests return `application/json`. Each result includes `creatorAcco
     "recordTypeId": 12,
     "id": 451,
     "creatorAccountUuid": "8acea780-e158-44b8-b3c1-af63b7243e31",
+    "creatorAccountSource": "authenticated",
     "name": "Incident Report",
     "type": 9,
     "sections": [

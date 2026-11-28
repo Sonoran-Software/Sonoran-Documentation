@@ -31,7 +31,8 @@ curl --request GET \
 | Field | Description |
 | --- | --- |
 | `recordId` | The requested record ID. |
-| `creatorAccountUuid` | The [original creator's Sonoran account UUID](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid), or `null` when unknown. |
+| `creatorAccountUuid` | The recorded Sonoran account UUID associated with creation, or `null`. |
+| `creatorAccountSource` | The [source of the creation attribution](/cad/api-integration/api-endpoints-v2/general/records#creator-account-uuid), or `null` when no creator evidence is available. |
 | `history` | History entries, newest first. An older record with no stored history can return an empty array. |
 | `limit`, `offset` | The page size and offset used for the response. |
 | `hasMore` | If `true`, request the next page with `offset` increased by `limit`. |
@@ -41,7 +42,7 @@ Each history entry contains:
 | Field | Description |
 | --- | --- |
 | `action` | The recorded action, for example `ADD` or `EDIT`. |
-| `actorAccountUuid` | The acting Sonoran account UUID, or `null` when unknown. |
+| `actorAccountUuid` | The acting Sonoran account UUID, or `null` when unknown or on a known integration-created `ADD` entry. |
 | `timestamp` | When the action was recorded, in ISO 8601 UTC. |
 | `changes` | Changed fields. Each item includes `uid`, `label`, `fieldType`, `previousValue`, and `newValue`. |
 | `automationIds` | UUID strings for automations associated with the entry. If none are recorded, this is an empty array. |
@@ -50,6 +51,7 @@ Each history entry contains:
 {
   "recordId": 451,
   "creatorAccountUuid": "8acea780-e158-44b8-b3c1-af63b7243e31",
+  "creatorAccountSource": "authenticated",
   "history": [
     {
       "action": "EDIT",
