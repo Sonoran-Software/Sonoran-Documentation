@@ -1,0 +1,32 @@
+---
+title: Copium
+description: Save FiveM body camera clips and printed record PDFs to your Copium team.
+---
+
+Sonoran CAD can save body camera recordings and printed record PDFs to your Copium team. Choose either or both in the **Copium** plugin. The plugin is off by default and handles PDF archiving itself when enabled.
+
+<Warning>
+Anyone with a Copium link can open the clip or PDF without signing in. An evidence lock controls who can change or release the file. The team owner, admins, and evidence officers can manage locked evidence.
+</Warning>
+
+## Install the Copium resource {#install-the-copium-resource}
+
+1. In [Copium](https://copium.pics), open your team's **Integrations** tab and select **Create key and download FiveM resource**. If you just created the key, select **Download FiveM resource with this key**. Keep the ZIP private. It contains the team key in the server-only `copium/config.lua`.
+2. Extract the `copium` and `copium_update` folders side by side in your FiveM resources directory. Add `ensure copium` to `server.cfg` and start the resource. Copium starts its update helper when needed.
+
+## Choose what CAD saves {#choose-what-cad-saves}
+
+Use Sonoran CAD's FiveM resource **v4.0.130** or newer and Copium **1.3.2** or newer.
+
+1. In CAD, open **Admin → Integrations → FiveM**, select your server, and enable **Copium** in **FiveM Server Configuration**.
+2. Under **Bodycam recordings** or **Printed records**, turn on **Save to Copium** for each type you want to keep. Choose its destination folder and whether to **Lock in evidence locker**. Enable the corresponding **Body Camera** or **Record Printer** plugin for the workflow you use.
+3. Apply the saved configuration by restarting the `sonorancad` resource.
+
+| What you save | Where to find it |
+| --- | --- |
+| [Body camera clip](/cad/integration-plugins/in-game-integration/available-plugins/bodycam#attach-clips-to-custom-records) | Copium stores the clip in `bodycam` by default, in a unit-number subfolder when available. CAD registers the link so you can select the clip on a record. The link works while Copium hosts the file. The 2-minute and 6 MB clip limits still apply. |
+| [Printed record PDF](/cad/integration-plugins/in-game-integration/available-plugins/record-printer#printing-in-game) | When you select **Print In-Game**, Copium saves the PDF in `records` by default. The in-game print queue uses the saved PDF link. |
+
+With Copium switched off or stopped, CAD uses its usual clip storage and print links. A failed save also falls back to CAD. If Copium saves a clip but CAD cannot register its link, the body camera uploads the clip to CAD.
+
+For still photos, use the [Evidence Camera settings](/store/evidence-camera/getting-started#copium-photo-storage). The camera can save to Copium independently of the CAD plugin.

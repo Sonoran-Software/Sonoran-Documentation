@@ -18,7 +18,7 @@ After purchasing the script through the sonoran store you may [download the scri
 *Sonoran Software - Evidence Camera - Folders*
 
 
-2. In the `evidence-cam/config` folder there will be a file called `config.CHANGEME.lua` you should rename that to be `config.lua` and configure the settings inside as you would like them to be configured based on the configuration documentation below. In that same folder will also be a file called `photos.CHANGEME.json` which is a storage file for all photos that are take and "printed". Change the name to `photos.json`. You will also find a file called `discord.CHANGEME.lua`, this will contain your needed Discord Webhook configuration, but will protect it from any client side dumps. Change this file name to `discord.lua`.
+2. In `sonoran-evidencecam/config`, rename `config.CHANGEME.lua` to `config.lua`. On first install, rename `photos.CHANGEME.json` to `photos.json` for printed photos. Rename `discord.CHANGEME.lua` to `discord.lua` for server-side Discord settings.
 
 <Warning>
 
@@ -69,15 +69,15 @@ Only ever change the name of the `photos.json` **ON INSTALL**, not on subsequent
 
 <Warning>
 
-**NEVER** add `ensure evidence-cam_helper` or `ensure [sonoranscripts]` to your server.cfg as this will lead to crashing under specific conditions.
+Start the camera individually. Starting `sonoran-evidencecam_helper` or the whole `[sonoranscripts]` folder from `server.cfg` can cause a crash.
 </Warning>
 
 ```
 ensure screenshot-basic
-ensure evidence-cam
+ensure sonoran-evidencecam
 
-add_ace resource.evidence-cam command allow
-add_ace resource.evidence-cam_helper command allow
+add_ace resource.sonoran-evidencecam command allow
+add_ace resource.sonoran-evidencecam_helper command allow
 ```
 
 <Check>
@@ -117,6 +117,37 @@ Congrats! You have successfully installed Sonoran Evidence Camera. See the next 
 | Config Option | Option Description                   | Possible Values   |
 | ------------- | ------------------------------------ | ----------------- |
 | `use_cad`     | Link with Sonoran CAD to send photos | `true` or `false` |
+
+### Copium photo storage {#copium-photo-storage}
+
+The Evidence Camera release candidate can save still photos directly to a Copium team. Standalone servers need only the team-configured Copium resource. The camera controls its own folder and lock settings even when CAD's Copium plugin is off.
+
+1. [Install the team-configured Copium resource](/cad/integration-plugins/in-game-integration/available-plugins/copium#install-the-copium-resource). Use Copium **1.3.2** or newer and start `copium` before `sonoran-evidencecam`.
+2. In `sonoran-evidencecam/config/config.lua`, set `config.copium.enabled` to `true`. The supplied template sets it to `false`. If your config has no `copium` section, the camera uses a running, compatible Copium resource automatically. To make your choice explicit, add this block inside the existing `config` table:
+
+   ```lua
+   copium = {
+       enabled = true,
+       path = 'evidence-camera',
+       evidence = true
+   },
+   ```
+
+3. Set `path` to the team folder where photos should appear. With `evidence = true`, the camera requests a lock for every photo, including off-duty captures. Set it to `false` for ordinary team photos. Restart `sonoran-evidencecam` after saving.
+
+<Warning>
+Anyone with the direct photo link can view it, including a locked photo. The team owner, admins, and evidence officers can manage its evidence lock.
+</Warning>
+
+#### Take a photo and send it to CAD {#send-a-copium-photo-to-cad}
+
+1. For CAD uploads, start `sonorancad`, enable `config.cad.use_cad` in the camera config, and [link your player to CAD](/cad/integration-plugins/in-game-integration/link-user-in-game). Go on duty in police, fire, or EMS to see the upload action.
+2. Equip the camera and use the on-screen shutter control. Up to four photos per player can save at once. The action menu follows the newest shot and opens once the photo is saved and any requested lock is confirmed.
+3. Select **Upload Photo to CAD** (default **U**), **Print Photo** (**H**), or **Cancel** (**M**). Upload sends the existing Copium URL. Open the image in CAD's [Recent files](/cad/api-integration/api-endpoints-v2/general/accounts/send-photo#view-and-attach-photos) to preview it or attach it to a record. Sending the link leaves one copy in Copium.
+
+If you see only **Print** and **Cancel**, check the CAD setting, account link, and duty status. Standalone and off-duty players can still save photos to Copium. When available, the camera includes the photographer's linked CAD identifier and on-duty unit number.
+
+If Copium is disabled, stopped, or older than 1.3.2 when you take the photo, the camera uses its usual upload. If a Copium save starts and then fails, or the requested lock cannot be confirmed, the camera prompts you to try again.
 
 ### Objects {#objects}
 

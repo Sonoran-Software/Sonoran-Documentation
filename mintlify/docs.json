@@ -257,6 +257,7 @@
                       "cad/integration-plugins/in-game-integration/available-plugins/call-templates",
                       "cad/integration-plugins/in-game-integration/available-plugins/civilian-integration",
                       "cad/integration-plugins/in-game-integration/available-plugins/civilian-registration",
+                      "cad/integration-plugins/in-game-integration/available-plugins/copium",
                       "cad/integration-plugins/in-game-integration/available-plugins/dispatch-notify",
                       "cad/integration-plugins/in-game-integration/available-plugins/ers",
                       "cad/integration-plugins/in-game-integration/available-plugins/framework-support-esx-qbcore-and-auto-fines",
