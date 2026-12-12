@@ -175,9 +175,11 @@ To upload a custom live map for Roblox
 Maple County has recently added Sonoran CAD live map access to their Roblox game mode.\
 To do the same for your game:
 
-1. Send Unit Location API updates with the `coordinate` `x` and `y` values
-2. Convert (if needed) your `coordinate` `x` and `y` values so that the top left of your map image is `{0,0}`
-3. Export your square map as a PNG and upload it under **Admin** > **Advanced** > **In-Game Integration** > **ER:LC** > **Live Map** > **Custom Roblox Map** > **Upload**. Make sure the image coordinates match the coordinates your integration sends.
+1. Export your square map as a PNG and upload it under **Admin** > **Advanced** > **In-Game Integration** > **ER:LC** > **Live Map** > **Custom Roblox Map** > **Upload**.
+2. Convert your Roblox world position to pixel coordinates in the uploaded PNG. The top-left corner is `(0, 0)`. X increases to the right, Y increases down, and one coordinate unit is one source-image pixel. CAD zoom does not change the values you send.
+3. Send those pixel coordinates as `coordinate.x` and `coordinate.y` in your Unit Location API updates. For example, a landmark 400 pixels from the left and 250 pixels down from the top is `{"x": 400, "y": 250}`. Check a second landmark away from the first to catch a flipped axis or scale mismatch.
+
+Use the dimensions of the PNG you actually uploaded, not its on-screen size or raw Roblox studs. This coordinate convention applies to custom Roblox maps; the official ER:LC map uses its own calibration.
 
 For more help, reach out to our [support team](https://support.sonoransoftware.com).
 
